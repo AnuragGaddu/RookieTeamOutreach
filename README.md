@@ -68,14 +68,16 @@ Replace the example address with the actual team email. Leave both values empty 
 
 If both values are set, Formspree is used first.
 
-## Verified public sources
+## Mentorship
 
-Facts on the page are limited to the public Team 5160 record:
+Team 5160 rookie outreach on this site is 100% free peer mentorship: workshops, code reviews, and Q&A with no fees.
+
+## Public links used on the site
 
 - [The Blue Alliance — Team 5160](https://www.thebluealliance.com/team/5160)
-- [GitHub organization](https://github.com/frc-5160-the-chargers)
-- [Teaching2027](https://github.com/frc-5160-the-chargers/Teaching2027)
 - [FRC2026](https://github.com/frc-5160-the-chargers/FRC2026)
+- [Instagram @5160chargers](https://www.instagram.com/5160chargers/)
 - [WPILib Docs](https://docs.wpilib.org/)
+- Additional community and open-source resources are listed in the Resources section of `index.html`.
 
 This site does not invent statistics, quotes, member names, phone numbers, or email addresses.

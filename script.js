@@ -184,7 +184,7 @@ const FORM_CONFIG = {
       return "Your email app should open with this summary. If it does not, copy the summary and send it to the team contact listed by your maintainer.";
     }
 
-    return "This GitHub Pages site does not send email by itself. Copy the summary below and share it with Team 5160 through the public channels you already use.";
+    return "This GitHub Pages site does not send email by itself. Copy the summary below and share it with Team 5160 on Instagram @5160chargers or another public channel you already use.";
   }
 
   if (form) {
