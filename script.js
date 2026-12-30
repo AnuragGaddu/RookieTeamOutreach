@@ -8,6 +8,11 @@ const FORM_CONFIG = {
   teamEmail: "",
 };
 
+/** Paste a Formspree endpoint here to collect guide-download emails. Leave empty to skip the network call. */
+const GUIDE_FORM_ENDPOINT = "";
+const GUIDE_UNLOCK_KEY = "frc5160-rookie-guide-unlocked";
+const GUIDE_VERSION_KEY = "frc5160-rookie-guide-version";
+
 (function () {
   const header = document.querySelector(".site-header");
   const nav = document.getElementById("site-nav");
@@ -251,6 +256,94 @@ const FORM_CONFIG = {
       form.querySelector(".topics").classList.remove("is-invalid");
       ["team-error", "school-error", "contact-name-error", "contact-email-error", "topics-error"].forEach(function (id) {
         setError(id, "");
+      });
+    });
+  }
+
+  const guideForm = document.getElementById("guide-form");
+  const guideUnlock = document.getElementById("guide-unlock");
+  const guideStatus = document.getElementById("guide-status");
+  const guideEmail = document.getElementById("guide-email");
+  const guideTeam = document.getElementById("guide-team");
+
+  function selectedGuideVersion() {
+    const selected = document.querySelector('input[name="guideVersion"]:checked');
+    return selected ? selected.value : "designed";
+  }
+
+  function showGuideDownloads(version) {
+    document.querySelectorAll(".guide-download").forEach(function (link) {
+      const kind = link.getAttribute("data-guide");
+      const visible = version === "both" || version === kind;
+      link.hidden = !visible;
+    });
+    if (guideForm) guideForm.hidden = true;
+    if (guideUnlock) guideUnlock.hidden = false;
+  }
+
+  function persistGuideUnlock(version) {
+    try {
+      localStorage.setItem(GUIDE_UNLOCK_KEY, "true");
+      localStorage.setItem(GUIDE_VERSION_KEY, version);
+    } catch (error) {
+      console.warn("Could not persist guide unlock in localStorage.", error);
+    }
+  }
+
+  function restoreGuideUnlock() {
+    try {
+      if (localStorage.getItem(GUIDE_UNLOCK_KEY) === "true") {
+        showGuideDownloads(localStorage.getItem(GUIDE_VERSION_KEY) || "both");
+      }
+    } catch (error) {
+      console.warn("Could not read guide unlock from localStorage.", error);
+    }
+  }
+
+  async function postGuideSignup(payload) {
+    if (!GUIDE_FORM_ENDPOINT) return;
+    try {
+      const response = await fetch(GUIDE_FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        throw new Error("Guide Formspree request failed with status " + response.status);
+      }
+    } catch (error) {
+      console.error("Guide signup could not be delivered. Download remains unlocked.", error);
+    }
+  }
+
+  restoreGuideUnlock();
+
+  if (guideForm) {
+    guideForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const email = guideEmail.value.trim();
+      const teamNumber = guideTeam.value.trim();
+      const version = selectedGuideVersion();
+      const emailOk = isEmail(email);
+
+      guideEmail.setAttribute("aria-invalid", emailOk ? "false" : "true");
+      setError("guide-email-error", emailOk ? "" : "Enter a valid email to unlock the free guide.");
+      if (!emailOk) {
+        if (guideStatus) guideStatus.textContent = "Please enter a valid email and try again.";
+        return;
+      }
+
+      if (guideStatus) guideStatus.textContent = "";
+      persistGuideUnlock(version);
+      showGuideDownloads(version);
+      postGuideSignup({
+        email: email,
+        teamNumber: teamNumber,
+        version: version,
+        timestamp: new Date().toISOString(),
       });
     });
   }

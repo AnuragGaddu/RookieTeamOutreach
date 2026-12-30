@@ -10,11 +10,12 @@ Live URL (when Pages is enabled from the repository root):
 
 - `index.html` — page structure
 - `styles.css` — layout and responsive design
-- `script.js` — navigation, FAQ accordion, and mentorship form
+- `script.js` — navigation, FAQ accordion, mentorship form, and guide unlock flow
 - `.nojekyll` — tells GitHub Pages not to run Jekyll
 - `assets/` — local SVG logo, favicon, and icons
+- `guides/` — free FRC Rookie Survival Guide PDFs
 
-All asset paths are relative (`./styles.css`, `./script.js`, `./assets/...`) so the site works from a project Pages subdirectory.
+All asset paths are relative (`./styles.css`, `./script.js`, `./assets/...`, `./guides/...`) so the site works from a project Pages subdirectory.
 
 ## Local preview
 
@@ -67,6 +68,31 @@ const FORM_CONFIG = {
 Replace the example address with the actual team email. Leave both values empty to keep the copy-only flow.
 
 If both values are set, Formspree is used first.
+
+## Free Rookie Survival Guide
+
+The guide section offers two free PDFs:
+
+- `guides/FRC_Rookie_Guide_Designed.pdf` — designed 14-page version
+- `guides/FRC_Rookie_Guide_Content_Driven.pdf` — text-focused 9-page version
+
+Visitors enter an email to unlock the download. The unlock is stored in `localStorage`. No Formspree endpoint or email address is hardcoded.
+
+### Collect guide emails with Formspree
+
+1. Create a free form at [https://formspree.io/](https://formspree.io/).
+2. Copy the form endpoint, which looks like `https://formspree.io/f/yourFormId`.
+3. Paste that endpoint into the `GUIDE_FORM_ENDPOINT` constant at the top of `script.js`:
+
+```js
+const GUIDE_FORM_ENDPOINT = "https://formspree.io/f/yourFormId";
+```
+
+When `GUIDE_FORM_ENDPOINT` is set, the page POSTs the email, optional team number, version, and timestamp as JSON. If the request fails, the download still unlocks.
+
+Leave `GUIDE_FORM_ENDPOINT` empty to skip the network call.
+
+The mentorship form uses a separate constant, `FORM_CONFIG.formspreeEndpoint`. Create a second Formspree form if you want those requests delivered too, then paste that endpoint there.
 
 ## Mentorship
 

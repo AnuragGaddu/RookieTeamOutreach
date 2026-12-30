@@ -41,6 +41,7 @@
           <a href="#about">Track Record</a>
           <a href="#mentorship">Mentorship</a>
           <a href="#roadmap">Roadmap</a>
+          <a href="#guide">Rookie Guide</a>
           <a href="#resources">Resources</a>
           <a href="#faq">FAQ</a>
           <a class="nav-cta" href="#request">Request Mentorship</a>
@@ -277,6 +278,73 @@
               </div>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section class="section" id="guide" aria-labelledby="guide-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Free download</p>
+            <p class="free-badge free-badge-inline">100% Free Rookie Survival Guide</p>
+            <h2 id="guide-title">A free FRC Rookie Survival Guide from Team 5160.</h2>
+            <p>
+              Grab a practical starter guide for new FIRST Robotics Competition teams.
+              It is free, like our peer mentorship — no fees and no catch. Enter an email
+              to unlock the download instantly.
+            </p>
+          </div>
+
+          <div class="guide-grid">
+            <article class="guide-card guide-card-featured">
+              <p class="resource-kicker">Recommended</p>
+              <h3>Designed guide (14 pages)</h3>
+              <p>The designed version is easier to read, with a visual layout for students, mentors, and coaches.</p>
+            </article>
+            <article class="guide-card">
+              <p class="resource-kicker">Printer-friendly</p>
+              <h3>Text-focused guide (9 pages)</h3>
+              <p>The text-focused version is lighter and easier to print for shop binders and kickoff packets.</p>
+            </article>
+          </div>
+
+          <div class="guide-gate form-shell">
+            <form id="guide-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="guide-email">Email <span aria-hidden="true">*</span></label>
+                  <input id="guide-email" name="guideEmail" type="email" autocomplete="email" required maxlength="120" />
+                  <p class="field-error" id="guide-email-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="guide-team">Team number <span class="optional-label">(optional)</span></label>
+                  <input id="guide-team" name="guideTeam" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="e.g. 5160" />
+                </div>
+              </div>
+
+              <fieldset class="field topics" id="guide-version-fieldset">
+                <legend>Which version? <span aria-hidden="true">*</span></legend>
+                <div class="topic-grid">
+                  <label class="check"><input type="radio" name="guideVersion" value="designed" checked /> Designed guide (14 pages)</label>
+                  <label class="check"><input type="radio" name="guideVersion" value="text" /> Text-focused guide (9 pages)</label>
+                  <label class="check"><input type="radio" name="guideVersion" value="both" /> Both versions</label>
+                </div>
+              </fieldset>
+
+              <p class="guide-privacy">The email is only used to send FRC rookie updates from Team 5160 and is never shared.</p>
+              <p class="form-status" id="guide-status" role="status" aria-live="polite"></p>
+              <button class="btn btn-primary btn-block" type="submit">Get the free guide</button>
+            </form>
+
+            <div class="guide-unlock" id="guide-unlock" hidden>
+              <p class="confirm-kicker">Download unlocked</p>
+              <h3>Thank you — your free guide is ready.</h3>
+              <p class="confirm-lead">Use the button below to download the version you chose. This browser will remember the unlock if you come back.</p>
+              <div class="guide-downloads" id="guide-downloads">
+                <a class="btn btn-primary guide-download" data-guide="designed" href="./guides/FRC_Rookie_Guide_Designed.pdf" download="FRC_Rookie_Guide_Designed.pdf">Download designed guide (14 pages)</a>
+                <a class="btn btn-secondary guide-download" data-guide="text" href="./guides/FRC_Rookie_Guide_Content_Driven.pdf" download="FRC_Rookie_Guide_Content_Driven.pdf">Download text-focused guide (9 pages)</a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

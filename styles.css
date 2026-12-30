@@ -217,6 +217,10 @@ a {
   text-transform: uppercase;
 }
 
+.free-badge-inline {
+  margin-bottom: 12px;
+}
+
 .hero h1 {
   margin: 0 0 16px;
   font-size: clamp(2.1rem, 4.4vw, 3.6rem);
@@ -348,6 +352,7 @@ a {
 #request,
 #faq,
 #resources,
+#guide,
 #roadmap,
 #mentorship,
 #about {
@@ -694,7 +699,9 @@ a {
 }
 
 .field input[type="checkbox"],
-input[type="checkbox"] {
+input[type="checkbox"],
+.field input[type="radio"],
+input[type="radio"] {
   width: auto;
   min-width: 0;
   flex-shrink: 0;
@@ -774,6 +781,73 @@ input[type="checkbox"] {
   margin: 16px 0 8px;
 }
 
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.guide-card,
+.guide-gate {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(7, 21, 37, 0.05);
+}
+
+.guide-card {
+  padding: 22px;
+}
+
+.guide-card h3,
+.guide-unlock h3 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+}
+
+.guide-card p:last-child,
+.guide-unlock .confirm-lead,
+.guide-privacy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.guide-card-featured {
+  background: var(--navy);
+  color: #f4f7fb;
+  border-color: transparent;
+}
+
+.guide-card-featured p:last-child {
+  color: #d5deea;
+}
+
+.guide-gate {
+  padding: 24px;
+}
+
+.optional-label {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.guide-privacy {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+}
+
+.guide-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.guide-download[hidden] {
+  display: none;
+}
+
 .site-footer {
   background: var(--ink);
   color: #d5deea;
@@ -815,6 +889,7 @@ input[type="checkbox"] {
   .award-grid,
   .mentor-grid,
   .resource-grid,
+  .guide-grid,
   .stat-row,
   .form-grid,
   .topic-grid {
